@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuoteVerse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <i class="fa-solid fa-quote-left logo"></i>
+    <div><strong>QuoteVerse</strong><small>Daily Inspiration, One Quote at a Time.</small></div>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Words That Inspire You</h1>
+      <p>Discover wisdom, one quote at a time.</p>
+      <article class="card quote-card">
+        <i class="fa-solid fa-quote-left mark"></i>
+        <div id="loader" class="loader" hidden aria-label="Loading"></div>
+        <blockquote id="quote">Finding a quote for you…</blockquote>
+        <p id="author"></p>
+        <p id="message" role="status"></p>
+        <div class="actions">
+          <button id="new-btn"><i class="fa-solid fa-rotate"></i> New Quote</button>
+          <button id="copy-btn" class="ghost" disabled><i class="fa-regular fa-copy"></i> <span>Copy</span></button>
+        </div>
+      </article>
+    </section>
+    <section>
+      <h2><i class="fa-solid fa-clock-rotate-left"></i> Your Quote History</h2>
+      <p id="empty" hidden>No quotes yet. Press New Quote to start your collection.</p>
+      <div id="history" class="grid"></div>
+    </section>
+  </main>
+  <footer>
+    <p>Made with ❤️ using Python Flask &amp; SQLite</p>
+    <p>© 2026 QuoteVerse. All rights reserved.</p>
+  </footer>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
